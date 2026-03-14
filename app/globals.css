@@ -5,7 +5,9 @@
   --card: #fff9f2;
   --border: #eddfc8;
   --accent: #c07a3a;
+  --accent-light: #fdf0e0;
   --dark: #3d2c1e;
+  --muted: #9a7c60;
   --background: var(--bg);
   --foreground: var(--dark);
 }
@@ -17,8 +19,146 @@
   --font-sans: var(--font-dm-sans);
 }
 
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
   background: var(--bg);
   color: var(--dark);
   font-family: var(--font-dm-sans), DM Sans, sans-serif;
+  min-height: 100vh;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes barGrow {
+  from { width: 0%; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(192, 122, 58, 0.3); }
+  50%       { box-shadow: 0 0 0 12px rgba(192, 122, 58, 0); }
+}
+
+.animate-in {
+  animation: fadeInUp 0.4s ease both;
+}
+
+.animate-fade {
+  animation: fadeIn 0.35s ease both;
+}
+
+.bar-fill {
+  animation: barGrow 0.7s cubic-bezier(0.34, 1.1, 0.64, 1) both;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 1rem 1.2rem;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 0.95rem;
+  color: var(--dark);
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.option-btn::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 14px 0 0 14px;
+  transform: scaleY(0);
+  transition: transform 0.15s ease;
+}
+
+.option-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateX(3px);
+  box-shadow: 0 4px 16px rgba(192, 122, 58, 0.12);
+}
+
+.option-btn:hover::before {
+  transform: scaleY(1);
+}
+
+.option-btn:active {
+  transform: translateX(3px) scale(0.99);
+}
+
+.start-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 2.2rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+.start-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(192, 122, 58, 0.35);
+  animation: none;
+}
+
+.start-btn:active {
+  transform: translateY(0);
+}
+
+.retake-btn {
+  width: 100%;
+  padding: 0.9rem;
+  background: transparent;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+  border-radius: 14px;
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.retake-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-1px);
 }

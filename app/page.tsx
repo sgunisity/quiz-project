@@ -92,6 +92,13 @@ const QUESTIONS = [
   },
 ];
 
+const PERSONALITY_PREVIEWS = [
+  { emoji: "☕", label: "Bold Adventurer" },
+  { emoji: "🍬", label: "Sweet Enthusiast" },
+  { emoji: "🦋", label: "Social Butterfly" },
+  { emoji: "🎨", label: "Artisan Connoisseur" },
+];
+
 type Screen = "intro" | "quiz" | "results";
 
 export default function Home() {
@@ -125,75 +132,118 @@ export default function Home() {
     <div
       style={{
         minHeight: "100vh",
-        background: "var(--bg)",
+        background: "radial-gradient(ellipse at 60% 0%, #f0dfc8 0%, #f5ede0 55%)",
         display: "flex",
+        flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
         padding: "2rem 1rem",
       }}
     >
       {screen === "intro" && (
-        <div
-          style={{
-            background: "var(--card)",
-            border: "1.5px solid var(--border)",
-            borderRadius: "20px",
-            boxShadow: "0 8px 32px rgba(61,44,30,0.12)",
-            padding: "3rem 2.5rem",
-            width: "100%",
-            maxWidth: "540px",
-            textAlign: "center",
-          }}
-        >
-          <div style={{ fontSize: "4rem", marginBottom: "1rem" }}>☕</div>
-          <h1
+        <div className="animate-in" style={{ width: "100%", maxWidth: "520px" }}>
+          {/* Hero emoji */}
+          <div style={{ textAlign: "center", marginBottom: "1.75rem" }}>
+            <div
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: "88px",
+                height: "88px",
+                background: "linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%)",
+                borderRadius: "50%",
+                fontSize: "2.8rem",
+                boxShadow: "0 4px 24px rgba(192,122,58,0.2), 0 0 0 8px rgba(192,122,58,0.08)",
+                marginBottom: "1.25rem",
+              }}
+            >
+              ☕
+            </div>
+            {/* Badge */}
+            <div style={{ marginBottom: "1rem" }}>
+              <span
+                style={{
+                  display: "inline-block",
+                  padding: "0.3rem 0.9rem",
+                  background: "rgba(192,122,58,0.12)",
+                  border: "1px solid rgba(192,122,58,0.25)",
+                  borderRadius: "999px",
+                  fontSize: "0.78rem",
+                  fontWeight: 600,
+                  color: "var(--accent)",
+                  letterSpacing: "0.05em",
+                  textTransform: "uppercase",
+                }}
+              >
+                ✦ 6 Questions · 4 Coffee Types
+              </span>
+            </div>
+            <h1
+              style={{
+                fontFamily: "var(--font-lora), serif",
+                fontSize: "2.1rem",
+                fontWeight: 700,
+                color: "var(--dark)",
+                lineHeight: 1.25,
+                marginBottom: "0.9rem",
+              }}
+            >
+              What&apos;s Your Coffee<br />Personality?
+            </h1>
+            <p
+              style={{
+                fontFamily: "var(--font-dm-sans), sans-serif",
+                fontSize: "1rem",
+                color: "var(--muted)",
+                lineHeight: 1.7,
+                maxWidth: "380px",
+                margin: "0 auto 1.75rem",
+              }}
+            >
+              Answer 6 quick questions to discover which coffee perfectly matches your vibe.
+            </p>
+            <button className="start-btn" onClick={() => setScreen("quiz")}>
+              Start Quiz <span style={{ fontSize: "1.1rem" }}>→</span>
+            </button>
+          </div>
+
+          {/* Personality previews */}
+          <div
             style={{
-              fontFamily: "var(--font-lora), serif",
-              fontSize: "2rem",
-              fontWeight: 700,
-              color: "var(--dark)",
-              marginBottom: "1rem",
-              lineHeight: 1.3,
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "0.6rem",
+              marginTop: "0.5rem",
             }}
           >
-            What's Your Coffee Personality?
-          </h1>
-          <p
-            style={{
-              fontFamily: "var(--font-dm-sans), sans-serif",
-              fontSize: "1rem",
-              color: "var(--dark)",
-              opacity: 0.75,
-              lineHeight: 1.7,
-              marginBottom: "2rem",
-            }}
-          >
-            Answer 6 quick questions to discover which coffee matches your unique personality — from bold espresso to artisan pour-over.
-          </p>
-          <button
-            onClick={() => setScreen("quiz")}
-            style={{
-              padding: "0.85rem 2.5rem",
-              background: "var(--accent)",
-              color: "#fff",
-              border: "none",
-              borderRadius: "12px",
-              fontFamily: "var(--font-dm-sans), sans-serif",
-              fontSize: "1rem",
-              fontWeight: 600,
-              cursor: "pointer",
-              transition: "opacity 0.18s ease",
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.88")}
-            onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
-          >
-            Start Quiz
-          </button>
+            {PERSONALITY_PREVIEWS.map((p) => (
+              <div
+                key={p.label}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.6rem",
+                  padding: "0.7rem 0.9rem",
+                  background: "var(--card)",
+                  border: "1.5px solid var(--border)",
+                  borderRadius: "12px",
+                  fontSize: "0.85rem",
+                  color: "var(--dark)",
+                  fontFamily: "var(--font-dm-sans), sans-serif",
+                }}
+              >
+                <span style={{ fontSize: "1.2rem" }}>{p.emoji}</span>
+                <span style={{ fontWeight: 500 }}>{p.label}</span>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 
       {screen === "quiz" && (
         <QuizQuestion
+          key={currentQuestion}
           question={QUESTIONS[currentQuestion].question}
           options={QUESTIONS[currentQuestion].options}
           onAnswer={handleAnswer}
@@ -210,6 +260,19 @@ export default function Home() {
           onRetake={handleRetake}
         />
       )}
+
+      {/* Footer */}
+      <p
+        style={{
+          marginTop: "2rem",
+          fontSize: "0.78rem",
+          color: "var(--muted)",
+          opacity: 0.6,
+          fontFamily: "var(--font-dm-sans), sans-serif",
+        }}
+      >
+        No data collected · 100% client-side
+      </p>
     </div>
   );
 }
