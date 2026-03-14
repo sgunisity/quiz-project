@@ -1,8 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { QRCodeSVG } from "qrcode.react";
 import QuizQuestion from "./components/QuizQuestion";
 import QuizResults from "./components/QuizResults";
+
+const QUIZ_URL = "https://quiz-project-three-rho.vercel.app";
 
 const PERSONALITIES = {
   boldAdventurer: {
@@ -208,6 +211,60 @@ export default function Home() {
                 <span style={{ fontWeight: 500 }}>{p.label}</span>
               </div>
             ))}
+          </div>
+
+          {/* QR code */}
+          <div
+            style={{
+              marginTop: "1rem",
+              padding: "1.1rem 1.25rem",
+              background: "var(--card)",
+              border: "1.5px solid var(--border)",
+              borderRadius: "16px",
+              display: "flex",
+              alignItems: "center",
+              gap: "1.1rem",
+            }}
+          >
+            <div
+              style={{
+                background: "#fff",
+                padding: "6px",
+                borderRadius: "10px",
+                lineHeight: 0,
+                flexShrink: 0,
+              }}
+            >
+              <QRCodeSVG
+                value={QUIZ_URL}
+                size={72}
+                fgColor="#3d2c1e"
+                bgColor="#ffffff"
+              />
+            </div>
+            <div>
+              <p
+                style={{
+                  fontFamily: "var(--font-dm-sans), sans-serif",
+                  fontSize: "0.85rem",
+                  fontWeight: 600,
+                  color: "var(--dark)",
+                  marginBottom: "0.2rem",
+                }}
+              >
+                Share this quiz
+              </p>
+              <p
+                style={{
+                  fontFamily: "var(--font-dm-sans), sans-serif",
+                  fontSize: "0.78rem",
+                  color: "var(--muted)",
+                  lineHeight: 1.5,
+                }}
+              >
+                Scan with your phone&apos;s camera
+              </p>
+            </div>
           </div>
         </div>
       )}
