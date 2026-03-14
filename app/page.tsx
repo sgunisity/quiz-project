@@ -129,20 +129,9 @@ export default function Home() {
   }, {});
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "radial-gradient(ellipse at 60% 0%, #f0dfc8 0%, #f5ede0 55%)",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "2rem 1rem",
-      }}
-    >
+    <div className="quiz-page">
       {screen === "intro" && (
         <div className="animate-in" style={{ width: "100%", maxWidth: "520px" }}>
-          {/* Hero emoji */}
           <div style={{ textAlign: "center", marginBottom: "1.75rem" }}>
             <div
               style={{
@@ -160,7 +149,6 @@ export default function Home() {
             >
               ☕
             </div>
-            {/* Badge */}
             <div style={{ marginBottom: "1rem" }}>
               <span
                 style={{
@@ -179,16 +167,7 @@ export default function Home() {
                 ✦ 6 Questions · 4 Coffee Types
               </span>
             </div>
-            <h1
-              style={{
-                fontFamily: "var(--font-lora), serif",
-                fontSize: "2.1rem",
-                fontWeight: 700,
-                color: "var(--dark)",
-                lineHeight: 1.25,
-                marginBottom: "0.9rem",
-              }}
-            >
+            <h1 className="quiz-intro-title">
               What&apos;s Your Coffee<br />Personality?
             </h1>
             <p
@@ -197,7 +176,7 @@ export default function Home() {
                 fontSize: "1rem",
                 color: "var(--muted)",
                 lineHeight: 1.7,
-                maxWidth: "380px",
+                maxWidth: "360px",
                 margin: "0 auto 1.75rem",
               }}
             >
@@ -208,15 +187,7 @@ export default function Home() {
             </button>
           </div>
 
-          {/* Personality previews */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "0.6rem",
-              marginTop: "0.5rem",
-            }}
-          >
+          <div className="personality-grid">
             {PERSONALITY_PREVIEWS.map((p) => (
               <div
                 key={p.label}
@@ -261,10 +232,9 @@ export default function Home() {
         />
       )}
 
-      {/* Footer */}
       <p
         style={{
-          marginTop: "2rem",
+          marginTop: "1.5rem",
           fontSize: "0.78rem",
           color: "var(--muted)",
           opacity: 0.6,

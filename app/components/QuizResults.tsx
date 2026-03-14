@@ -31,26 +31,9 @@ export default function QuizResults({
   const top = sorted[0];
 
   return (
-    <div
-      className="animate-in"
-      style={{
-        width: "100%",
-        maxWidth: "540px",
-      }}
-    >
+    <div className="animate-in" style={{ width: "100%", maxWidth: "540px" }}>
       {/* Hero result card */}
-      <div
-        style={{
-          background: "linear-gradient(135deg, #c07a3a 0%, #a0612a 100%)",
-          borderRadius: "20px",
-          padding: "2.25rem 2rem",
-          textAlign: "center",
-          marginBottom: "0.75rem",
-          boxShadow: "0 12px 40px rgba(192,122,58,0.35)",
-          position: "relative",
-          overflow: "hidden",
-        }}
-      >
+      <div className="quiz-hero-card">
         {/* Decorative circles */}
         <div
           style={{
@@ -104,18 +87,7 @@ export default function QuizResults({
         >
           Your coffee personality is
         </p>
-        <h2
-          style={{
-            fontFamily: "var(--font-lora), serif",
-            fontSize: "1.9rem",
-            fontWeight: 700,
-            color: "#fff",
-            marginBottom: "0.35rem",
-            lineHeight: 1.2,
-          }}
-        >
-          {top.name}
-        </h2>
+        <h2 className="quiz-hero-title">{top.name}</h2>
         <p
           style={{
             fontFamily: "var(--font-dm-sans), sans-serif",
@@ -142,15 +114,7 @@ export default function QuizResults({
       </div>
 
       {/* Breakdown card */}
-      <div
-        style={{
-          background: "var(--card)",
-          border: "1.5px solid var(--border)",
-          borderRadius: "20px",
-          boxShadow: "0 4px 20px rgba(61,44,30,0.07)",
-          padding: "1.75rem 2rem",
-        }}
-      >
+      <div className="quiz-breakdown-card">
         <p
           style={{
             fontFamily: "var(--font-dm-sans), sans-serif",
@@ -185,6 +149,7 @@ export default function QuizResults({
                     display: "flex",
                     alignItems: "center",
                     gap: "0.4rem",
+                    flexWrap: "wrap",
                   }}
                 >
                   {p.emoji} {p.name}
@@ -209,6 +174,8 @@ export default function QuizResults({
                     fontSize: "0.88rem",
                     fontWeight: 700,
                     color: i === 0 ? "var(--accent)" : "var(--muted)",
+                    whiteSpace: "nowrap",
+                    marginLeft: "0.5rem",
                   }}
                 >
                   {p.percentage}%

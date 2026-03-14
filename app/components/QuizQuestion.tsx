@@ -22,18 +22,7 @@ export default function QuizQuestion({
   totalQuestions,
 }: QuizQuestionProps) {
   return (
-    <div
-      className="animate-in"
-      style={{
-        background: "var(--card)",
-        border: "1.5px solid var(--border)",
-        borderRadius: "20px",
-        boxShadow: "0 8px 40px rgba(61,44,30,0.1), 0 1px 0 rgba(255,255,255,0.8) inset",
-        padding: "2rem 2rem 2.25rem",
-        width: "100%",
-        maxWidth: "540px",
-      }}
-    >
+    <div className="quiz-card animate-in">
       {/* Progress dots + bar */}
       <div style={{ marginBottom: "1.75rem" }}>
         <div
@@ -92,18 +81,7 @@ export default function QuizQuestion({
       </div>
 
       {/* Question */}
-      <h2
-        style={{
-          fontFamily: "var(--font-lora), serif",
-          fontSize: "1.3rem",
-          fontWeight: 600,
-          color: "var(--dark)",
-          marginBottom: "1.4rem",
-          lineHeight: 1.45,
-        }}
-      >
-        {question}
-      </h2>
+      <h2 className="quiz-question-text">{question}</h2>
 
       {/* Options */}
       <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
